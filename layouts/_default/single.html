@@ -4,6 +4,7 @@
     <title>{{ .Title }}</title>
   </head>
   <body>
+    {{ partial "header.html" . }}
     <h1>{{ .Title }}</h1>
     <main>
       {{ .Content }}
