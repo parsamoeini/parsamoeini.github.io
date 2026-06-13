@@ -1,3 +1,20 @@
 baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'My New Hugo Project'
+locale = 'en-gb'
+title = 'Parsa Moeini'
+theme = 'PaperMod'
+
+[params.profileMode]
+    enabled = true
+    title = "Parsa Moeini"
+    
+    subtitle = """PhD Candidate in Physics"""
+
+    
+    imageUrl = "/images/profile1.jpg"
+    imageWidth = 450
+    imageHeight = 500
+
+
+[[params.profileMode.buttons]]
+    name = "My research experience posts"
+    url = "/posts/"
