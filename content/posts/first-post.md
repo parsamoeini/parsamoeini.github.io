@@ -8,3 +8,6 @@ draft = true
 
 This is my very first post on this site. I am currently building a repository for the **Topological-Transmission-Line-Network** project.
 
+{{< note >}}
+This is a critical observation regarding the transmission line parameters. 
+{{< /note >}}

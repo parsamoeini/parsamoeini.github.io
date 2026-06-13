@@ -10,15 +10,13 @@
 		
 		
 		
-			<lastBuildDate>Sun, 07 Jun 2026 16:36:42 +0100</lastBuildDate>
-		
 			<atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>First Post</title>
 				<link>http://localhost:1313/posts/first-post/</link>
 				<pubDate>Sun, 07 Jun 2026 16:36:42 +0100</pubDate>
 				<guid>http://localhost:1313/posts/first-post/</guid>
-				<description>&lt;h2 id=&#34;my-research-journey&#34;&gt;My Research Journey&lt;/h2&gt;&#xA;&lt;p&gt;This is my very first post on this site. I am currently building a repository for the &lt;strong&gt;Topological-Transmission-Line-Network&lt;/strong&gt; project.&lt;/p&gt;</description>
+				<description>&lt;h2 id=&#34;my-research-journey&#34;&gt;My Research Journey&lt;/h2&gt;&#xA;&lt;p&gt;This is my very first post on this site. I am currently building a repository for the &lt;strong&gt;Topological-Transmission-Line-Network&lt;/strong&gt; project.&lt;/p&gt;&#xA;&lt;div style=&#34;border-left: 4px solid #0055ff; padding-left: 15px; margin: 20px 0; background-color: #f4f4f4;&#34;&gt;&#xD;&#xA;  &lt;strong&gt;Note:&lt;/strong&gt; &#xA;This is a critical observation regarding the transmission line parameters. &#xA;&#xD;&#xA;&lt;/div&gt;</description>
 			</item>
 	</channel>
 </rss>
