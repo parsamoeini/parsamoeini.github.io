@@ -6,8 +6,16 @@
     <description>Recent content on Parsa Moeini</description>
     <generator>Hugo</generator>
     <language>en-gb</language>
-    <lastBuildDate>Sun, 07 Jun 2026 16:36:42 +0100</lastBuildDate>
+    <lastBuildDate>Sun, 14 Jun 2026 17:02:24 +0100</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Quantum Random Number Generator</title>
+      <link>http://localhost:1313/research/qrng/</link>
+      <pubDate>Sun, 14 Jun 2026 17:02:24 +0100</pubDate>
+      <guid>http://localhost:1313/research/qrng/</guid>
+      <description>&lt;p&gt;This post summarizes my latest findings on non-Hermitian topological circuits.&lt;/p&gt;
+&lt;p&gt;You can download the full data here: &lt;a href=&#34;qrng_paper.pdf&#34;&gt;Download paper&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>First Post</title>
       <link>http://localhost:1313/research/first-post/</link>

@@ -7,7 +7,7 @@ theme = 'PaperMod'
     enabled = true
     title = "Parsa Moeini"
     
-    subtitle = """PhD Candidate in Physics """
+    subtitle = """PhD Candidate in Physics. """
 
     imageUrl = "/images/profile1.jpg"
     imageWidth = 450
@@ -27,5 +27,7 @@ theme = 'PaperMod'
     name = "CV"
     url = "/cv/CV.pdf"
 
-
+[[params.profileMode.buttons]]
+    name = "Google Scholar"
+    url = "https://scholar.google.co.uk/citations?user=fXmau1QAAAAJ&hl=en"
     
