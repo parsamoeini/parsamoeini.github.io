@@ -7,14 +7,25 @@ theme = 'PaperMod'
     enabled = true
     title = "Parsa Moeini"
     
-    subtitle = """PhD Candidate in Physics"""
+    subtitle = """PhD Candidate in Physics """
 
-    
     imageUrl = "/images/profile1.jpg"
     imageWidth = 450
     imageHeight = 500
 
 
 [[params.profileMode.buttons]]
-    name = "My research experience posts"
-    url = "/posts/"
+    name = "My Research"
+    url = "/research/"
+
+[[params.profileMode.buttons]]
+    name = "Blog"
+    url = "/blog/"
+
+
+[[params.profileMode.buttons]]
+    name = "CV"
+    url = "/cv/CV.pdf"
+
+
+    
