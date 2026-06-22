@@ -5,4 +5,7 @@ showToc: true
 ---
 
 ## Who I Am
-Write your full bio here using standard Markdown. You can include paragraphs, bullet points, or embed images using Hugo's asset pipeline.
+
+Hi! 
+
+I am Parsa Moeini and welcome to my website.

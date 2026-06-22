@@ -1,22 +1,20 @@
 baseURL = 'https://example.org/'
 locale = 'en-gb'
-title = 'Parsa Moeini'
+title = 'Home'
 theme = 'PaperMod'
 
 [params.profileMode]
     enabled = true
     title = "Parsa Moeini"
     
-    subtitle = """PhD Candidate in Physics. """
+    subtitle = """PhD Student in Physics. """
 
     imageUrl = "/images/profile1.jpg"
     imageWidth = 450
     imageHeight = 500
 
 
-[[params.profileMode.buttons]]
-    name = "My Research"
-    url = "/research/"
+
 
 [[params.profileMode.buttons]]
     name = "Blog"
@@ -30,4 +28,13 @@ theme = 'PaperMod'
 [[params.profileMode.buttons]]
     name = "Google Scholar"
     url = "https://scholar.google.co.uk/citations?user=fXmau1QAAAAJ&hl=en"
+
+
+[[params.profileMode.buttons]]
+    name = "Thinking Lab"
+    url = "/research/"
+
+[[params.profileMode.buttons]]
+    name = "About Me"
+    url = "/about/"
     

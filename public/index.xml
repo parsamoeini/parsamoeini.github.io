@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Parsa Moeini</title>
+    <title>Home</title>
     <link>http://localhost:1313/</link>
-    <description>Recent content on Parsa Moeini</description>
+    <description>Recent content on Home</description>
     <generator>Hugo</generator>
     <language>en-gb</language>
     <lastBuildDate>Sun, 14 Jun 2026 17:02:24 +0100</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Non-Hermiticity</title>
+      <link>http://localhost:1313/research/tpnh/non-hermitian-systems/</link>
+      <pubDate>Sun, 14 Jun 2026 17:02:24 +0100</pubDate>
+      <guid>http://localhost:1313/research/tpnh/non-hermitian-systems/</guid>
+      <description>&lt;p&gt;This should be about non-Hermiticity&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Quantum Random Number Generator</title>
       <link>http://localhost:1313/research/qrng/</link>
@@ -15,6 +22,20 @@
       <guid>http://localhost:1313/research/qrng/</guid>
       <description>&lt;p&gt;This post summarizes my latest findings on non-Hermitian topological circuits.&lt;/p&gt;
 &lt;p&gt;You can download the full data here: &lt;a href=&#34;qrng_paper.pdf&#34;&gt;Download paper&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Topological Physics in Non-Hermitian Systems</title>
+      <link>http://localhost:1313/research/tpnh/</link>
+      <pubDate>Sun, 14 Jun 2026 17:02:24 +0100</pubDate>
+      <guid>http://localhost:1313/research/tpnh/</guid>
+      <description>&lt;p&gt;This post summarizes my latest findings on non-Hermitian topological circuits.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Topology in Physics</title>
+      <link>http://localhost:1313/research/tpnh/topology-in-physics/</link>
+      <pubDate>Sun, 14 Jun 2026 17:02:24 +0100</pubDate>
+      <guid>http://localhost:1313/research/tpnh/topology-in-physics/</guid>
+      <description>&lt;p&gt;This post summarizes my latest findings on non-Hermitian topological circuits.&lt;/p&gt;</description>
     </item>
     <item>
       <title>First Post</title>
