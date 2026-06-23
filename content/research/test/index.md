@@ -8,10 +8,16 @@ title = 'Test'
 This page is for testing python.
 {{< pyplot >}}
 This page is for testing python.
+
 This page is for testing python.
+
 This page is for testing python.
+
 This page is for testing python.
+
 This page is for testing python.
-This page is for testing python.
-This page is for testing python.
-This page is for testing python.
+
+
+
+
+{{< pyplot_freq >}}
