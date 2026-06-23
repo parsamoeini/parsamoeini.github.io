@@ -1,0 +1,57 @@
+<div class="py-plot-cell">
+  <div class="py-plot-output"><em>Loading Python runtime...</em></div>
+</div>
+
+<script>
+(async function() {
+  const scriptTag = document.currentScript;
+  const cell = scriptTag.previousElementSibling;
+  const out = cell.querySelector(".py-plot-output");
+
+  try {
+    out.innerHTML = "<em>Downloading Pyodide (first load only, ~5-8MB)...</em>";
+
+    const s = document.createElement('script');
+    s.src = "https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js";
+    document.head.appendChild(s);
+    await new Promise((resolve, reject) => {
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("Failed to load pyodide.js from CDN"));
+    });
+
+    out.innerHTML = "<em>Starting Python runtime...</em>";
+    const pyodide = await loadPyodide();
+
+    out.innerHTML = "<em>Loading numpy/matplotlib...</em>";
+    await pyodide.loadPackage(["numpy", "matplotlib"]);
+
+    out.innerHTML = "<em>Running...</em>";
+    const code = `
+import numpy as np
+import matplotlib
+matplotlib.use("AGG")
+import matplotlib.pyplot as plt
+import io, base64
+
+x = np.linspace(0, 2*np.pi, 200)
+y = np.cos(x)
+
+fig, ax = plt.subplots(figsize=(5, 3))
+ax.plot(x, y)
+ax.set_title("sin(x)")
+fig.tight_layout()
+
+buf = io.BytesIO()
+fig.savefig(buf, format="png", dpi=120)
+plt.close(fig)
+base64.b64encode(buf.getvalue()).decode("ascii")
+    `;
+    const result = await pyodide.runPythonAsync(code);
+    out.innerHTML = `<img src="data:image/png;base64,${result}" style="max-width:90%;">`;
+
+  } catch (err) {
+    out.innerHTML = `<pre style="color:red;">ERROR: ${err.message || err}</pre>`;
+    console.error(err);
+  }
+})();
+</script>
