@@ -77,6 +77,27 @@ Right column content here, with a list:
 
 
 
+The eigenvalues satisfy $E = \pm\sqrt{t^2 - \gamma^2}$ near the exceptional point.
+
+$$
+H = \begin{pmatrix} 0 & t+\gamma \\ t-\gamma & 0 \end{pmatrix}  \tag{1}
+$$
+
+
+<div class="container">
+  <figure>
+    <img src="Figure1.jpg" alt="Alt text" width="800">
+    <figcaption>Fig. 1: ...</figcaption>
+  </figure>
+</div>
+
+
+<!-- <figure style="display: block; margin-left: auto; margin-right: auto; width: 800px; max-width: 100%;">
+  <img src="figure1.jpg" alt="Alt text" style="width: 100%; height: auto;">
+  <figcaption>Fig. 1: (a) Hermitian loop four site system (b) non-Hermitian loop four site system.</figcaption>
+</figure>
+ -->
+
 
 Left column content here, with a list:
 

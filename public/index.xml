@@ -14,7 +14,14 @@
       <pubDate>Tue, 23 Jun 2026 17:01:24 +0100</pubDate>
       <guid>http://localhost:1313/research/tpnh/non-hermitian-systems/ep/</guid>
       <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
-&lt;p&gt;Exceptional points are the degeneracies of the non-Hermitian hamiltonians.&lt;/p&gt;</description>
+&lt;p&gt;Exceptional points are the degeneracies of the non-Hermitian Hamiltonians[1].&lt;/p&gt;
+&lt;h3 id=&#34;example&#34;&gt;Example&lt;/h3&gt;
+&lt;p&gt;Assuming we have two loop systems that are mapped to the tight-binding model as depicted in Fig. 1. Fig. 1(a) shows a Hermitian system where each hopping is reciprocal, and Fig. 1(b) depicts the non-Hermitian counterpart. As we know, the non-reciprocity also creates non-Hermiticity.&lt;/p&gt;
+&lt;figure style=&#34;display: block; margin-left: auto; margin-right: auto; width: 800px; max-width: 100%;&#34;&gt;
+  &lt;img src=&#34;figure1.jpg&#34; alt=&#34;Alt text&#34; style=&#34;width: 100%; height: auto;&#34;&gt;
+  &lt;figcaption&gt;Fig. 1: (a) Hermitian loop four site system (b) non-Hermitian loop four site system.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;Let&amp;rsquo;s write their corresponding Hamiltonians and call them $H_{a}$ and $H_{b}$.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Test</title>
@@ -632,7 +639,9 @@ base64.b64encode(buf.getvalue()).decode(&#34;ascii&#34;)
 &lt;/div&gt;
 
 &lt;/div&gt;
-&lt;p&gt;Left column content here, with a list:&lt;/p&gt;</description>
+
+
+&lt;p&gt;The eigenvalues satisfy $E = \pm\sqrt{t^2 - \gamma^2}$ near the exceptional point.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Quantum Random Number Generator</title>

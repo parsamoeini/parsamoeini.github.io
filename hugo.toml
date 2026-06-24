@@ -37,4 +37,12 @@ theme = 'PaperMod'
 [[params.profileMode.buttons]]
     name = "About Me"
     url = "/about/"
-    
+
+
+[params]
+  math = true
+
+[markup]
+[markup.goldmark]
+[markup.goldmark.renderer]
+    unsafe = true

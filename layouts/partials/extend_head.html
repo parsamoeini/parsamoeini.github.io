@@ -10,6 +10,18 @@
 }
 
 :root {
-  --main-width: 1100px;
+  --main-width: 1200px;
 }
+
+.two-column p {
+  text-align: justify;
+  hyphens: auto;
+}
+
 </style>
+
+
+{{ if .Param "math" }}
+{{ partial "math.html" . }}
+{{ end }}
+
