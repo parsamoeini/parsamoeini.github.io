@@ -119,4 +119,6 @@ Left column content here, with a list:
 
 ---
 
+{{< nh-sweep "/data/nh_sweep_hermitian.json" >}}
 
+{{< nh-sweep "/data/nh_sweep_nonhermitian.json" >}}

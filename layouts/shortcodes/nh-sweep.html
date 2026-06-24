@@ -1,0 +1,44 @@
+<div class="nh-sweep-widget" style="margin: 1.5rem 0;">
+  <canvas id="nh-sweep-canvas-{{ .Ordinal }}" width="700" height="400" style="width:100%; max-width:700px;"></canvas>
+  <input type="range" id="nh-sweep-slider-{{ .Ordinal }}" min="0" max="59" value="59" style="width:100%; max-width:700px; display:block;">
+  <div id="nh-sweep-readout-{{ .Ordinal }}" style="font-family: monospace; margin-top: 0.5rem;"></div>
+</div>
+
+<script>
+(async function () {
+  const id = "{{ .Ordinal }}";
+  const dataUrl = "{{ .Get 0 }}";
+  const resp = await fetch(dataUrl);
+  const data = await resp.json();
+
+  const canvas = document.getElementById("nh-sweep-canvas-" + id);
+  const ctx = canvas.getContext("2d");
+  const slider = document.getElementById("nh-sweep-slider-" + id);
+  const readout = document.getElementById("nh-sweep-readout-" + id);
+  slider.max = data.a_values.length - 1;
+
+  function draw(idx) {
+    const y = data.dets[idx];
+    const x = data.energy;
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const ymax = Math.max(...y), ymin = Math.min(...y);
+    const xmin = Math.min(...x), xmax = Math.max(...x);
+    const sx = i => ((x[i] - xmin) / (xmax - xmin)) * (w - 40) + 30;
+    const sy = i => h - 20 - ((y[i] - ymin) / (ymax - ymin || 1)) * (h - 40);
+
+    ctx.beginPath();
+    ctx.moveTo(sx(0), sy(0));
+    for (let i = 1; i < x.length; i++) ctx.lineTo(sx(i), sy(i));
+    ctx.strokeStyle = "#2266cc";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    readout.textContent = "a = " + data.a_values[idx].toExponential(4);
+  }
+
+  slider.addEventListener("input", e => draw(+e.target.value));
+  draw(+slider.value);
+})();
+</script>
