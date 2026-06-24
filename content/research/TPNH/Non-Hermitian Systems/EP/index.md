@@ -5,3 +5,6 @@ title = 'Exceptional Points'
 +++
 
 ## Introduction
+
+Exceptional points are the degeneracies of the non-Hermitian hamiltonians. 
+
