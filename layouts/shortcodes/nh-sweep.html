@@ -34,7 +34,7 @@
     const y = data.dets[idx];
     const x = data.energy;
     const w = canvas.width, h = canvas.height;
-    const padL = 50, padR = 20, padT = 20, padB = 40;
+    const padL = 65, padR = 20, padT = 20, padB = 40;
 
     ctx.clearRect(0, 0, w, h);
 
@@ -87,6 +87,15 @@
       ctx.fillText(val.toFixed(2), gx, h - padB + 15);
     }
 
+      // --- y-axis tick numbers ---
+    ctx.textAlign = "right";
+    for (let i = 0; i <= 4; i++) {
+      const val = ymin + i * (ymax - ymin) / 4;
+      const gy = h - padB - i * (h - padT - padB) / 4;
+      ctx.fillText(val.toFixed(0), padL - 8, gy + 4);
+    }
+
+
     if (data.peak_x0[idx] !== null) {
       const yPeak = sy(x.findIndex(v => v >= data.peak_x0[idx]));
       const xa = sx(x.findIndex(v => v >= data.peak_x0[idx]));
@@ -99,12 +108,12 @@
       ctx.stroke();
     }
 
-    readout.textContent = "a = " + data.a_values[idx].toExponential(4);
+    readout.textContent = "t = " + data.a_values[idx].toExponential(4);
   }
 
   function draw2(idx) {
     const w = canvas2.width, h = canvas2.height;
-    const padL = 50, padR = 20, padT = 20, padB = 40;
+    const padL = 65, padR = 20, padT = 20, padB = 40;
     ctx2.clearRect(0, 0, w, h);
 
     const xs = data.peak_dval, ys = data.peak_dist;
@@ -113,11 +122,30 @@
     const ymax = Math.max(...validYs);
     const sx2 = v => padL + ((v - xmin) / (xmax - xmin)) * (w - padL - padR);
     const sy2 = v => h - padB - (v / ymax) * (h - padT - padB);
-
+    
+    
     ctx2.strokeStyle = "#ddd";
     for (let i = 0; i <= 6; i++) {
       const gy = padT + i * (h - padT - padB) / 6;
       ctx2.beginPath(); ctx2.moveTo(padL, gy); ctx2.lineTo(w - padR, gy); ctx2.stroke();
+    }
+
+    // --- x-axis tick numbers ---
+    ctx2.fillStyle = "#333";
+    ctx2.font = "12px sans-serif";
+    ctx2.textAlign = "center";
+    for (let i = 0; i <= 4; i++) {
+      const val = xmin + i * (xmax - xmin) / 4;
+      const gx = padL + i * (w - padL - padR) / 4;
+      ctx2.fillText(val.toFixed(4), gx, h - padB + 15);
+    }
+
+    // --- y-axis tick numbers ---
+    ctx2.textAlign = "right";
+    for (let i = 0; i <= 4; i++) {
+      const val = (ymax / 4) * i;
+      const gy = h - padB - i * (h - padT - padB) / 4;
+      ctx2.fillText(val.toFixed(3), padL - 8, gy + 4);
     }
 
     const lo = Math.min(defaultIdx, idx);
@@ -132,10 +160,8 @@
       else ctx2.lineTo(px, py);
     }
     ctx2.strokeStyle = "green";
-    ctx2.lineWidth = 1.5;
+    ctx2.lineWidth = 2;
     ctx2.stroke();
-
-
 
     if (ys[idx] !== null) {
       ctx2.beginPath();
@@ -144,16 +170,19 @@
       ctx2.fill();
     }
 
+    // --- axis labels (text) ---
     ctx2.fillStyle = "#333";
-    ctx2.font = "12px sans-serif";
+    ctx2.font = "13px sans-serif";
     ctx2.textAlign = "center";
-    ctx2.fillText("a - a₀", (padL + w - padR) / 2, h - 8);
+    ctx2.fillText("t - t₀", (padL + w - padR) / 2, h - 8);
+
     ctx2.save();
     ctx2.translate(14, (padT + h - padB) / 2);
     ctx2.rotate(-Math.PI / 2);
-    ctx2.fillText("Distance between two peaks", 0, 0);
+    ctx2.fillText("Distance between peaks", 0, 0);
     ctx2.restore();
   }
+
 
   function update(idx) {
     draw(idx);

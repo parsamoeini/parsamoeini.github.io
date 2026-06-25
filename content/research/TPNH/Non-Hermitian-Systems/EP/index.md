@@ -33,7 +33,7 @@ $$
 
 and 
 $$
-H_{b} = \begin{pmatrix} 0 & t & 0 & t \cr \color{red} 0 & 0 & t & 0 \cr 0 & t & 0 & t \cr t & 0 & t & 0 \end{pmatrix}.  \tag{2}
+H_{b} = \begin{pmatrix} 0 & \color{red} t & 0 & t \cr \color{red} 0 & 0 & t & 0 \cr 0 & t & 0 & t \cr t & 0 & t & 0 \end{pmatrix}.  \tag{2}
 $$
 
 As it can be seen, the only difference is that the $ H_{b_{21}}$ element is zero which makes the Hamiltonian non-Hermitian.
