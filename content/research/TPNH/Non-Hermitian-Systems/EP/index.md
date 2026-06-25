@@ -39,6 +39,9 @@ $$
 As it can be seen, the only difference is that the $ H_{b_{21}}$ element is zero which makes the Hamiltonian non-Hermitian.
 
 
+{{< nh-sweep "/data/nh_sweep_hermitian.json" >}}
+
+{{< nh-sweep "/data/nh_sweep_nonhermitian.json" >}}
 
 
 <!-- ![Alt text](figure1.jpg) -->

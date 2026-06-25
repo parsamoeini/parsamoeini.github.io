@@ -1,4 +1,4 @@
-<div class="nh-sweep-widget" style="margin: 1.5rem 0;">
+<div class="nh-sweep-widget" style="margin: 1.5rem auto; max-width: 700px; display: flex; flex-direction: column; align-items: center;">
   <canvas id="nh-sweep-canvas-{{ .Ordinal }}" width="500" height="300" style="width:100%; max-width:700px;"></canvas>
   <canvas id="nh-sweep-canvas2-{{ .Ordinal }}" width="700" height="250" style="width:100%; max-width:700px; margin-top:1rem;"></canvas>
   <input type="range" id="nh-sweep-slider-{{ .Ordinal }}" min="0" max="59" value="30" style="width:100%; max-width:700px; display:block;">
@@ -135,6 +135,8 @@
     ctx2.lineWidth = 1.5;
     ctx2.stroke();
 
+
+
     if (ys[idx] !== null) {
       ctx2.beginPath();
       ctx2.arc(sx2(xs[idx]), sy2(ys[idx]), 4, 0, 2 * Math.PI);
@@ -146,6 +148,11 @@
     ctx2.font = "12px sans-serif";
     ctx2.textAlign = "center";
     ctx2.fillText("a - a₀", (padL + w - padR) / 2, h - 8);
+    ctx2.save();
+    ctx2.translate(14, (padT + h - padB) / 2);
+    ctx2.rotate(-Math.PI / 2);
+    ctx2.fillText("Distance between two peaks", 0, 0);
+    ctx2.restore();
   }
 
   function update(idx) {
