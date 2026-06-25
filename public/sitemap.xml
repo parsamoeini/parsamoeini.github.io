@@ -3,32 +3,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/research/tpnh/non-hermitian-systems/ep/</loc>
-    <lastmod>2026-06-23T17:01:24+01:00</lastmod>
-  </url><url>
     <loc>http://localhost:1313/</loc>
-    <lastmod>2026-06-23T17:01:24+01:00</lastmod>
+    <lastmod>2026-06-14T17:02:24+01:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/research/</loc>
-    <lastmod>2026-06-23T17:01:24+01:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/research/test/</loc>
-    <lastmod>2026-06-23T17:01:24+01:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/research/tpnh/non-hermitian-systems/</loc>
     <lastmod>2026-06-14T17:02:24+01:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/research/qrng/</loc>
-    <lastmod>2026-06-14T17:02:24+01:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/research/tpnh/topology-in-physics/</loc>
-    <lastmod>2026-06-14T17:02:24+01:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/research/tpnh/</loc>
-    <lastmod>2026-06-14T17:02:24+01:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/research/first-post/</loc>
-    <lastmod>2026-06-07T16:36:42+01:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/about/</loc>
   </url><url>
