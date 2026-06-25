@@ -21,14 +21,6 @@ theme = 'PaperMod'
     url = "/blog/"
 
 
-[[params.profileMode.buttons]]
-    name = "CV"
-    url = "/cv/CV.pdf"
-
-[[params.profileMode.buttons]]
-    name = "Google Scholar"
-    url = "https://scholar.google.co.uk/citations?user=fXmau1QAAAAJ&hl=en"
-
 
 [[params.profileMode.buttons]]
     name = "Thinking Lab"
@@ -37,4 +29,12 @@ theme = 'PaperMod'
 [[params.profileMode.buttons]]
     name = "About Me"
     url = "/about/"
-    
+
+
+[params]
+  math = true
+
+[markup]
+[markup.goldmark]
+[markup.goldmark.renderer]
+    unsafe = true

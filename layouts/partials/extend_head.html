@@ -1,0 +1,27 @@
+<style>
+.two-column {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.two-column .column {
+  flex: 1;
+  min-width: 250px;
+}
+
+:root {
+  --main-width: 900px;
+}
+
+.two-column p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+</style>
+
+
+{{ if .Param "math" }}
+{{ partial "math.html" . }}
+{{ end }}
+
