@@ -1,6 +1,6 @@
 <div class="nh-sweep-widget" style="margin: 1.5rem 0;">
-  <canvas id="nh-sweep-canvas-{{ .Ordinal }}" width="700" height="400" style="width:100%; max-width:700px;"></canvas>
-  <input type="range" id="nh-sweep-slider-{{ .Ordinal }}" min="0" max="59" value="59" style="width:100%; max-width:700px; display:block;">
+  <canvas id="nh-sweep-canvas-{{ .Ordinal }}" width="500" height="300" style="width:100%; max-width:700px;"></canvas>
+  <input type="range" id="nh-sweep-slider-{{ .Ordinal }}" min="0" max="59" value="30" style="width:100%; max-width:700px; display:block;">
   <div id="nh-sweep-readout-{{ .Ordinal }}" style="font-family: monospace; margin-top: 0.5rem;"></div>
 </div>
 
@@ -17,26 +17,78 @@
   const readout = document.getElementById("nh-sweep-readout-" + id);
   slider.max = data.a_values.length - 1;
 
-  function draw(idx) {
-    const y = data.dets[idx];
-    const x = data.energy;
-    const w = canvas.width, h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
+function draw(idx) {
+  const y = data.dets[idx];
+  const x = data.energy;
+  const w = canvas.width, h = canvas.height;
+  const padL = 50, padR = 20, padT = 20, padB = 40;
 
-    const ymax = Math.max(...y), ymin = Math.min(...y);
-    const xmin = Math.min(...x), xmax = Math.max(...x);
-    const sx = i => ((x[i] - xmin) / (xmax - xmin)) * (w - 40) + 30;
-    const sy = i => h - 20 - ((y[i] - ymin) / (ymax - ymin || 1)) * (h - 40);
+  ctx.clearRect(0, 0, w, h);
 
+  const ymax = Math.max(...y), ymin = Math.min(...y);
+  const xmin = Math.min(...x), xmax = Math.max(...x);
+  const sx = i => ((x[i] - xmin) / (xmax - xmin)) * (w - padL - padR) + padL;
+  const sy = i => h - padB - ((y[i] - ymin) / (ymax - ymin || 1)) * (h - padT - padB);
+
+  // --- grid ---
+  const nGridX = 8, nGridY = 6;
+  ctx.strokeStyle = "#ddd";
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= nGridX; i++) {
+    const gx = padL + i * (w - padL - padR) / nGridX;
     ctx.beginPath();
-    ctx.moveTo(sx(0), sy(0));
-    for (let i = 1; i < x.length; i++) ctx.lineTo(sx(i), sy(i));
-    ctx.strokeStyle = "#2266cc";
-    ctx.lineWidth = 1.5;
+    ctx.moveTo(gx, padT);
+    ctx.lineTo(gx, h - padB);
     ctx.stroke();
-
-    readout.textContent = "a = " + data.a_values[idx].toExponential(4);
   }
+  for (let i = 0; i <= nGridY; i++) {
+    const gy = padT + i * (h - padT - padB) / nGridY;
+    ctx.beginPath();
+    ctx.moveTo(padL, gy);
+    ctx.lineTo(w - padR, gy);
+    ctx.stroke();
+  }
+
+  // --- axes ---
+  ctx.strokeStyle = "#333";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT);
+  ctx.lineTo(padL, h - padB);
+  ctx.lineTo(w - padR, h - padB);
+  ctx.stroke();
+
+  // --- curve ---
+  ctx.beginPath();
+  ctx.moveTo(sx(0), sy(0));
+  for (let i = 1; i < x.length; i++) ctx.lineTo(sx(i), sy(i));
+  ctx.strokeStyle = "#2266cc";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // --- axis labels ---
+  ctx.fillStyle = "#333";
+  ctx.font = "12px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("Energy", (padL + w - padR) / 2, h - 8);
+  ctx.save();
+  ctx.translate(14, (padT + h - padB) / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText("|det G|", 0, 0);
+  ctx.restore();
+
+  // --- tick labels (x axis, 5 ticks) ---
+  ctx.textAlign = "center";
+  for (let i = 0; i <= 4; i++) {
+    const val = xmin + i * (xmax - xmin) / 4;
+    const gx = padL + i * (w - padL - padR) / 4;
+    ctx.fillText(val.toFixed(2), gx, h - padB + 15);
+  }
+
+  readout.textContent = "a = " + data.a_values[idx].toExponential(4);
+}
+
+
 
   slider.addEventListener("input", e => draw(+e.target.value));
   draw(+slider.value);
