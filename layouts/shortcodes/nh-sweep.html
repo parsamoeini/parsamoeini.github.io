@@ -1,5 +1,6 @@
 <div class="nh-sweep-widget" style="margin: 1.5rem 0;">
   <canvas id="nh-sweep-canvas-{{ .Ordinal }}" width="500" height="300" style="width:100%; max-width:700px;"></canvas>
+  <canvas id="nh-sweep-canvas2-{{ .Ordinal }}" width="700" height="250" style="width:100%; max-width:700px; margin-top:1rem;"></canvas>
   <input type="range" id="nh-sweep-slider-{{ .Ordinal }}" min="0" max="59" value="30" style="width:100%; max-width:700px; display:block;">
   <div id="nh-sweep-readout-{{ .Ordinal }}" style="font-family: monospace; margin-top: 0.5rem;"></div>
 </div>
@@ -13,84 +14,146 @@
 
   const canvas = document.getElementById("nh-sweep-canvas-" + id);
   const ctx = canvas.getContext("2d");
+  const canvas2 = document.getElementById("nh-sweep-canvas2-" + id);
+  const ctx2 = canvas2.getContext("2d");
   const slider = document.getElementById("nh-sweep-slider-" + id);
   const readout = document.getElementById("nh-sweep-readout-" + id);
   slider.max = data.a_values.length - 1;
 
-function draw(idx) {
-  const y = data.dets[idx];
-  const x = data.energy;
-  const w = canvas.width, h = canvas.height;
-  const padL = 50, padR = 20, padT = 20, padB = 40;
+  // --- find the index closest to the unperturbed value aa ---
+  const aaRef = 1/50; // keep in sync with Python aa
+  let defaultIdx = 0;
+  let bestDiff = Infinity;
+  data.a_values.forEach((v, i) => {
+    const diff = Math.abs(v - aaRef);
+    if (diff < bestDiff) { bestDiff = diff; defaultIdx = i; }
+  });
+  slider.value = defaultIdx;
 
-  ctx.clearRect(0, 0, w, h);
+  function draw(idx) {
+    const y = data.dets[idx];
+    const x = data.energy;
+    const w = canvas.width, h = canvas.height;
+    const padL = 50, padR = 20, padT = 20, padB = 40;
 
-  const ymax = Math.max(...y), ymin = Math.min(...y);
-  const xmin = Math.min(...x), xmax = Math.max(...x);
-  const sx = i => ((x[i] - xmin) / (xmax - xmin)) * (w - padL - padR) + padL;
-  const sy = i => h - padB - ((y[i] - ymin) / (ymax - ymin || 1)) * (h - padT - padB);
+    ctx.clearRect(0, 0, w, h);
 
-  // --- grid ---
-  const nGridX = 8, nGridY = 6;
-  ctx.strokeStyle = "#ddd";
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= nGridX; i++) {
-    const gx = padL + i * (w - padL - padR) / nGridX;
+    const ymax = Math.max(...y), ymin = Math.min(...y);
+    const xmin = Math.min(...x), xmax = Math.max(...x);
+    const sx = i => ((x[i] - xmin) / (xmax - xmin)) * (w - padL - padR) + padL;
+    const sy = i => h - padB - ((y[i] - ymin) / (ymax - ymin || 1)) * (h - padT - padB);
+
+    const nGridX = 8, nGridY = 6;
+    ctx.strokeStyle = "#ddd";
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= nGridX; i++) {
+      const gx = padL + i * (w - padL - padR) / nGridX;
+      ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, h - padB); ctx.stroke();
+    }
+    for (let i = 0; i <= nGridY; i++) {
+      const gy = padT + i * (h - padT - padB) / nGridY;
+      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
+    }
+
+    ctx.strokeStyle = "#333";
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(gx, padT);
-    ctx.lineTo(gx, h - padB);
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, h - padB);
+    ctx.lineTo(w - padR, h - padB);
     ctx.stroke();
-  }
-  for (let i = 0; i <= nGridY; i++) {
-    const gy = padT + i * (h - padT - padB) / nGridY;
+
     ctx.beginPath();
-    ctx.moveTo(padL, gy);
-    ctx.lineTo(w - padR, gy);
+    ctx.moveTo(sx(0), sy(0));
+    for (let i = 1; i < x.length; i++) ctx.lineTo(sx(i), sy(i));
+    ctx.strokeStyle = "#2266cc";
+    ctx.lineWidth = 1.5;
     ctx.stroke();
+
+    ctx.fillStyle = "#333";
+    ctx.font = "12px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Energy", (padL + w - padR) / 2, h - 8);
+    ctx.save();
+    ctx.translate(14, (padT + h - padB) / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText("|det G|", 0, 0);
+    ctx.restore();
+
+    ctx.textAlign = "center";
+    for (let i = 0; i <= 4; i++) {
+      const val = xmin + i * (xmax - xmin) / 4;
+      const gx = padL + i * (w - padL - padR) / 4;
+      ctx.fillText(val.toFixed(2), gx, h - padB + 15);
+    }
+
+    if (data.peak_x0[idx] !== null) {
+      const yPeak = sy(x.findIndex(v => v >= data.peak_x0[idx]));
+      const xa = sx(x.findIndex(v => v >= data.peak_x0[idx]));
+      const xb = sx(x.findIndex(v => v >= data.peak_x1[idx]));
+      ctx.beginPath();
+      ctx.moveTo(xa, yPeak);
+      ctx.lineTo(xb, yPeak);
+      ctx.strokeStyle = "red";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    readout.textContent = "a = " + data.a_values[idx].toExponential(4);
   }
 
-  // --- axes ---
-  ctx.strokeStyle = "#333";
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(padL, padT);
-  ctx.lineTo(padL, h - padB);
-  ctx.lineTo(w - padR, h - padB);
-  ctx.stroke();
+  function draw2(idx) {
+    const w = canvas2.width, h = canvas2.height;
+    const padL = 50, padR = 20, padT = 20, padB = 40;
+    ctx2.clearRect(0, 0, w, h);
 
-  // --- curve ---
-  ctx.beginPath();
-  ctx.moveTo(sx(0), sy(0));
-  for (let i = 1; i < x.length; i++) ctx.lineTo(sx(i), sy(i));
-  ctx.strokeStyle = "#2266cc";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
+    const xs = data.peak_dval, ys = data.peak_dist;
+    const xmin = Math.min(...xs), xmax = Math.max(...xs);
+    const validYs = ys.filter(v => v !== null);
+    const ymax = Math.max(...validYs);
+    const sx2 = v => padL + ((v - xmin) / (xmax - xmin)) * (w - padL - padR);
+    const sy2 = v => h - padB - (v / ymax) * (h - padT - padB);
 
-  // --- axis labels ---
-  ctx.fillStyle = "#333";
-  ctx.font = "12px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("Energy", (padL + w - padR) / 2, h - 8);
-  ctx.save();
-  ctx.translate(14, (padT + h - padB) / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.fillText("|det G|", 0, 0);
-  ctx.restore();
+    ctx2.strokeStyle = "#ddd";
+    for (let i = 0; i <= 6; i++) {
+      const gy = padT + i * (h - padT - padB) / 6;
+      ctx2.beginPath(); ctx2.moveTo(padL, gy); ctx2.lineTo(w - padR, gy); ctx2.stroke();
+    }
 
-  // --- tick labels (x axis, 5 ticks) ---
-  ctx.textAlign = "center";
-  for (let i = 0; i <= 4; i++) {
-    const val = xmin + i * (xmax - xmin) / 4;
-    const gx = padL + i * (w - padL - padR) / 4;
-    ctx.fillText(val.toFixed(2), gx, h - padB + 15);
+    const lo = Math.min(defaultIdx, idx);
+    const hi = Math.max(defaultIdx, idx);
+
+    ctx2.beginPath();
+    let started = false;
+    for (let i = lo; i <= hi; i++) {
+      if (ys[i] === null) { started = false; continue; }
+      const px = sx2(xs[i]), py = sy2(ys[i]);
+      if (!started) { ctx2.moveTo(px, py); started = true; }
+      else ctx2.lineTo(px, py);
+    }
+    ctx2.strokeStyle = "green";
+    ctx2.lineWidth = 1.5;
+    ctx2.stroke();
+
+    if (ys[idx] !== null) {
+      ctx2.beginPath();
+      ctx2.arc(sx2(xs[idx]), sy2(ys[idx]), 4, 0, 2 * Math.PI);
+      ctx2.fillStyle = "green";
+      ctx2.fill();
+    }
+
+    ctx2.fillStyle = "#333";
+    ctx2.font = "12px sans-serif";
+    ctx2.textAlign = "center";
+    ctx2.fillText("a - a₀", (padL + w - padR) / 2, h - 8);
   }
 
-  readout.textContent = "a = " + data.a_values[idx].toExponential(4);
-}
+  function update(idx) {
+    draw(idx);
+    draw2(idx);
+  }
 
-
-
-  slider.addEventListener("input", e => draw(+e.target.value));
-  draw(+slider.value);
+  slider.addEventListener("input", e => update(+e.target.value));
+  update(defaultIdx);
 })();
 </script>

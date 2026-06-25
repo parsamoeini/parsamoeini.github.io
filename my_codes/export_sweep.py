@@ -239,24 +239,48 @@ def finding_two_maximums(new_dets):
 
 aa = 1/50
 
-def export(filename, hamiltonian_fn, a_min, a_max, n_a=60, n_e=2000):
+def export(filename, hamiltonian_fn, a_min, a_max, aa_ref, n_a=60, n_e=2000):
     a_grid = np.linspace(a_min, a_max, n_a)
     energy_domain = np.linspace(-0.5, 0.5, n_e)
     dets_all = []
+    peak_x0, peak_x1, peak_y, peak_dist, peak_dval = [], [], [], [], []
+
     for a_val in a_grid:
         H = hamiltonian_fn(a_val)
         gf, _ = theoretical_green_function(H, energy_domain)
         dets = finding_zeros_in_3D_matrix(energy_domain, gf)
         dets_all.append(dets.tolist())
 
+        max_val, indices = finding_two_maximums(dets)
+        if len(indices) >= 2:
+            i0, i1 = indices[0], indices[1]
+            peak_x0.append(float(energy_domain[i0]))
+            peak_x1.append(float(energy_domain[i1]))
+            peak_y.append(float(max_val))
+            peak_dist.append(float(abs(energy_domain[i0] - energy_domain[i1])))
+        else:
+            peak_x0.append(None); peak_x1.append(None)
+            peak_y.append(None); peak_dist.append(None)
+
+        peak_dval.append(float(abs(a_val - aa_ref)))
+
     payload = {
         "energy": energy_domain.tolist(),
         "a_values": a_grid.tolist(),
         "dets": dets_all,
+        "peak_x0": peak_x0,
+        "peak_x1": peak_x1,
+        "peak_y": peak_y,
+        "peak_dist": peak_dist,
+        "peak_dval": peak_dval,
     }
     with open(filename, "w") as f:
         json.dump(payload, f)
     print(f"wrote {filename}")
 
-export("nh_sweep_hermitian.json", unscaled_Hermitian_Hamiltonia_with_input, aa - aa/10, aa + aa/10)
-export("nh_sweep_nonhermitian.json", unscaled_NH_Hermitian_Hamiltonia_with_input, aa - aa/10, aa + aa/10)
+export("nh_sweep_hermitian.json", unscaled_Hermitian_Hamiltonia_with_input, aa - aa/10, aa + aa/10, aa)
+export("nh_sweep_nonhermitian.json", unscaled_NH_Hermitian_Hamiltonia_with_input, aa - aa/10, aa + aa/10, aa)
+
+
+# export("nh_sweep_hermitian.json", unscaled_Hermitian_Hamiltonia_with_input, aa - aa/10, aa + aa/10)
+# export("nh_sweep_nonhermitian.json", unscaled_NH_Hermitian_Hamiltonia_with_input, aa - aa/10, aa + aa/10)
