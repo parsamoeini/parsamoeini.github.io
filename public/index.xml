@@ -677,7 +677,17 @@ This is a critical observation regarding the transmission line parameters.
       <link>http://localhost:1313/about/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/about/</guid>
-      <description>A little bit about who I am and what I do.</description>
+      <description>&lt;h3 id=&#34;who-i-am&#34;&gt;Who I Am&lt;/h3&gt;
+&lt;!-- ![ Alt text](prof_pic1.jpeg) --&gt;
+&lt;p&gt;Hello!&lt;/p&gt;
+&lt;p&gt;Welcome to my blog.&lt;/p&gt;
+&lt;p&gt;My name is Parsa Moeini, and I’m a physics PhD student at the University of Sheffield.&lt;/p&gt;
+&lt;p&gt;I’m interested in the role of topology in physics and how we classify phases with topological indices. Specifically, I’m studying topological phases in non-Hermitian systems.&lt;/p&gt;
+&lt;figure style=&#34;display: block; margin-left: auto; margin-right: auto; width: 500px; max-width: 100%;&#34;&gt;
+  &lt;img src=&#34;prof_pic1.jpeg&#34; alt=&#34;Alt text&#34; style=&#34;display: block; margin: 0 auto; width: 80%; height: auto;&#34;&gt;
+  &lt;figcaption style=&#34;text-align: center;&#34;&gt; Just a picture of me for no reason. &lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;This website is a personal blog, and I’d like to share my scientific ideas in more detail. At least this is my goal, and I don’t know how successful I can be.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>
