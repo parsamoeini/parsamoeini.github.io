@@ -15,6 +15,10 @@ title = 'Exceptional Points'
 Exceptional points are the degeneracies of the non-Hermitian Hamiltonians[1].
 
 
+## Defectiveness of the matrix
+
+
+## Sensetivity at an EP
 
 ### Example
 Assuming we have two loop systems that are mapped to the tight-binding model as depicted in Fig. 1. Fig. 1(a) shows a Hermitian system where each hopping is reciprocal, and Fig. 1(b) depicts the non-Hermitian counterpart. As we know, the non-reciprocity also creates non-Hermiticity.
@@ -48,7 +52,10 @@ As it can be seen, the only difference is that the $ H_{b_{21}}$ element is zero
 
 
 
+## Higher order poles in the Green's function
 
+
+## A door from real to complex plane?
 
 
 ---

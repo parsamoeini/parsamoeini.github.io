@@ -16,14 +16,14 @@ theme = 'PaperMod'
 
 
 
-[[params.profileMode.buttons]]
-    name = "Blog"
-    url = "/blog/"
+# [[params.profileMode.buttons]]
+#     name = "Blog"
+#     url = "/blog/"
 
 
 
 [[params.profileMode.buttons]]
-    name = "Thinking Lab"
+    name = "Research Interests"
     url = "/research/"
 
 [[params.profileMode.buttons]]

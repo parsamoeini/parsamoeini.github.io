@@ -6,22 +6,21 @@
     <description>Recent content on Home</description>
     <generator>Hugo</generator>
     <language>en-gb</language>
-    <lastBuildDate>Tue, 23 Jun 2026 17:01:24 +0100</lastBuildDate>
+    <lastBuildDate>Wed, 01 Jul 2026 13:02:24 +0100</lastBuildDate>
     <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Exceptional Points</title>
-      <link>http://localhost:1313/research/tpnh/non-hermitian-systems/ep/</link>
-      <pubDate>Tue, 23 Jun 2026 17:01:24 +0100</pubDate>
-      <guid>http://localhost:1313/research/tpnh/non-hermitian-systems/ep/</guid>
-      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
-&lt;p&gt;Exceptional points are the degeneracies of the non-Hermitian Hamiltonians[1].&lt;/p&gt;
-&lt;h3 id=&#34;example&#34;&gt;Example&lt;/h3&gt;
-&lt;p&gt;Assuming we have two loop systems that are mapped to the tight-binding model as depicted in Fig. 1. Fig. 1(a) shows a Hermitian system where each hopping is reciprocal, and Fig. 1(b) depicts the non-Hermitian counterpart. As we know, the non-reciprocity also creates non-Hermiticity.&lt;/p&gt;
-&lt;figure style=&#34;display: block; margin-left: auto; margin-right: auto; width: 800px; max-width: 100%;&#34;&gt;
-  &lt;img src=&#34;figure1.jpg&#34; alt=&#34;Alt text&#34; style=&#34;width: 100%; height: auto;&#34;&gt;
-  &lt;figcaption&gt;Fig. 1: (a) Hermitian loop four site system (b) non-Hermitian loop four site system.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;Let&amp;rsquo;s write their corresponding Hamiltonians and call them $H_{a}$ and $H_{b}$.&lt;/p&gt;</description>
+      <title>Publications</title>
+      <link>http://localhost:1313/research/publications/</link>
+      <pubDate>Wed, 01 Jul 2026 13:02:24 +0100</pubDate>
+      <guid>http://localhost:1313/research/publications/</guid>
+      <description>&lt;h3 id=&#34;quantum-random-number-generator-based-on-led&#34;&gt;&lt;a href=&#34;https://pubs.aip.org/aip/jap/article/135/8/084402/3267391&#34;&gt;Quantum random number generator based on LED&lt;/a&gt;&lt;/h3&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;design-and-analysis-of-2d-one-way-splitter-waveguide-based-on-topological-photonics&#34;&gt;&lt;a href=&#34;https://www.nature.com/articles/s41598-024-62816-3&#34;&gt;Design and analysis of 2D one-way splitter waveguide based on topological photonics&lt;/a&gt;&lt;/h3&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;design-and-analysis-of-a-thz-topological-frequency-tunable-waveguide-based-on-valleytronics&#34;&gt;&lt;a href=&#34;https://ieeexplore.ieee.org/abstract/document/10843652&#34;&gt;Design and Analysis of a THz Topological Frequency-Tunable Waveguide based on Valleytronics&lt;/a&gt;&lt;/h3&gt;
+&lt;hr&gt;
+&lt;h3 id=&#34;high-capacity-freestanding-supercapacitor-electrode-based-on-electrospun-ti3c2tx-mxenepanipvdf-composite&#34;&gt;&lt;a href=&#34;https://www.cell.com/heliyon/fulltext/S2405-8440(24)16513-9&#34;&gt;High-capacity freestanding supercapacitor electrode based on electrospun Ti3C2Tx MXene/PANI/PVDF composite&lt;/a&gt;&lt;/h3&gt;
+&lt;hr&gt;</description>
     </item>
     <item>
       <title>About Me</title>
@@ -34,10 +33,10 @@
 &lt;p&gt;Welcome to my blog.&lt;/p&gt;
 &lt;p&gt;My name is Parsa Moeini, and I’m a physics PhD student at the University of Sheffield.&lt;/p&gt;
 &lt;p&gt;I’m interested in the role of topology in physics and how we classify phases with topological indices. Specifically, I’m studying topological phases in non-Hermitian systems.&lt;/p&gt;
-&lt;figure style=&#34;display: block; margin-left: auto; margin-right: auto; width: 500px; max-width: 100%;&#34;&gt;
+&lt;!-- &lt;figure style=&#34;display: block; margin-left: auto; margin-right: auto; width: 500px; max-width: 100%;&#34;&gt;
   &lt;img src=&#34;prof_pic1.jpeg&#34; alt=&#34;Alt text&#34; style=&#34;display: block; margin: 0 auto; width: 80%; height: auto;&#34;&gt;
   &lt;figcaption style=&#34;text-align: center;&#34;&gt; Just a picture of me for no reason. &lt;/figcaption&gt;
-&lt;/figure&gt;
+&lt;/figure&gt; --&gt;
 &lt;p&gt;This website is a personal blog, and I’d like to share my scientific ideas in more detail. At least this is my goal, and I don’t know how successful I can be.&lt;/p&gt;</description>
     </item>
   </channel>
