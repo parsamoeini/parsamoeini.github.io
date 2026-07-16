@@ -27,7 +27,7 @@ I’m interested in the role of topology in physics and how we classify phases w
 
 This website is a personal blog, and I’d like to share my scientific ideas in more detail. At least this is my goal, and I don’t know how successful I can be.
 
-If you are interested in my work (which I don’t think you are), you can see my [CV](/cv/CV.pdf) and my [Google Scholar](https://scholar.google.co.uk/citations?user=fXmau1QAAAAJ&hl=en).
+If you are interested in my work (which I don’t think you are), you can see my [Google Scholar](https://scholar.google.co.uk/citations?user=fXmau1QAAAAJ&hl=en).
 
 
 ---
