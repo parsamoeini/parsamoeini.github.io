@@ -1,13 +1,14 @@
 baseURL = 'https://parsamoeini.github.io/'
 locale = 'en-gb'
-title = 'Home'
+title = 'Parsa Moeini'
 theme = 'PaperMod'
 
 [params.profileMode]
     enabled = true
     title = "Parsa Moeini"
     
-    subtitle = """PhD Student in Physics. """
+    subtitle = "PhD researcher in physics at the University of Sheffield. I use networks of coaxial cables and circuits to study topology in non-Hermitian systems."
+    imageTitle = "Parsa Moeini"
 
     imageUrl = "/images/profile1.jpg"
     imageWidth = 450
@@ -31,8 +32,14 @@ theme = 'PaperMod'
     url = "/about/"
 
 
+[[params.socialIcons]]
+    name = "googlescholar"
+    url = "https://scholar.google.co.uk/citations?user=fXmau1QAAAAJ&hl=en"
+
 [params]
   math = true
+  author = "Parsa Moeini"
+  description = "Parsa Moeini is a PhD researcher at the University of Sheffield working on topological phases in non-Hermitian systems."
 
 [markup]
 [markup.goldmark]
