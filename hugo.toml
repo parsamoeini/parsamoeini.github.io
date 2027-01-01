@@ -28,6 +28,10 @@ theme = 'PaperMod'
     url = "/research/"
 
 [[params.profileMode.buttons]]
+    name = "Lab Notes"
+    url = "/lab-notes/"
+
+[[params.profileMode.buttons]]
     name = "About Me"
     url = "/about/"
 
