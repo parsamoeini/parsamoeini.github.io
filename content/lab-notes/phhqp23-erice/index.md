@@ -16,7 +16,7 @@ Looking back, what I remember first is the heavy fog and the beautiful view behi
 
 ## The talks
 
-The rooms were basic, but the talks made up for it. The ones I liked most were:
+The talks I liked most were:
 
 - **Naomichi Hatano** on non-Markovian systems
 - **Carl Bender** on complex crystals
@@ -31,7 +31,7 @@ I presented a poster on our work on topologically protected and unprotected exce
 
 ## An evening with Jean-Pierre Gazeau
 
-I also had a memorable night talking about mathematics with Jean-Pierre Gazeau. We also talked about Alexandre Grothendieck, who stayed for more than a month in 1972 in the house Gazeau shared with friends near Paris. Gazeau liked him, but his dog and cat had less luck: they kept coming to Grothendieck for affection, and he kept turning them away. Gazeau has [written about that time](https://index.cbpf.br/publicacoes/00000000-6ad2-a767-639f-62b11adbdaa4) (in Portuguese).
+I also had a memorable night talking about mathematics with Jean-Pierre Gazeau. We also talked about Alexandre Grothendieck, who stayed for more than a month in 1972 in the house Gazeau shared with friends near Paris. Gazeau told me he was a great guy, but his dog and cat had less luck with him: they kept coming to Grothendieck for affection, and he kept turning them away. Gazeau has [written about that time](https://index.cbpf.br/publicacoes/00000000-6ad2-a767-639f-62b11adbdaa4) (in Portuguese).
 
 That night he also wrote out a derivation for me of a new kind of operation on matrices. I now have it in my notebook, with his signature :)
 
