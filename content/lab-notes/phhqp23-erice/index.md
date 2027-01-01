@@ -37,6 +37,6 @@ That night he also wrote out a derivation for me of a new kind of operation on m
 
 ## Around Erice
 
-{{< figure src="temple.jpg" alt="A Greek temple with tall weathered stone columns under a grey sky" caption="A Greek temple I visited during the trip." >}}
+{{< figure src="temple.jpg" alt="The Greek temple at Segesta, with tall weathered stone columns under a grey sky" caption="The Greek temple at Segesta." >}}
 
 {{< figure src="coast.jpg" alt="View from a stone terrace in Erice over the coast, with a rocky headland in the distance" caption="The view from Erice on a clearer day." >}}
