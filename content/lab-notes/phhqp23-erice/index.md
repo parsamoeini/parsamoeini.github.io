@@ -31,7 +31,9 @@ I presented a poster on our work on topologically protected and unprotected exce
 
 ## An evening with Jean-Pierre Gazeau
 
-I also had a memorable night talking about mathematics with Jean-Pierre Gazeau. We talked about Alexandre Grothendieck, and he wrote out a derivation for me of a new kind of operation on matrices. I now have it in my notebook, with his signature :)
+I also had a memorable night talking about mathematics with Jean-Pierre Gazeau. Much of it was about Alexandre Grothendieck, who stayed for more than a month in 1972 in the house Gazeau shared with friends near Paris. Gazeau liked him, but his dog and cat had less luck: they kept coming to Grothendieck for affection, and he kept turning them away. Gazeau has [written about that time](https://index.cbpf.br/publicacoes/00000000-6ad2-a767-639f-62b11adbdaa4) (in Portuguese).
+
+He also wrote out a derivation for me of a new kind of operation on matrices. I now have it in my notebook, with his signature :)
 
 ## Around Erice
 
