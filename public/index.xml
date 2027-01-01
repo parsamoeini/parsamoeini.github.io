@@ -23,11 +23,671 @@
 &lt;hr&gt;</description>
     </item>
     <item>
+      <title>Complexity of Eigenvalues</title>
+      <link>http://localhost:1313/research/tpnh/non-hermitian-systems/complex_eigs/</link>
+      <pubDate>Fri, 26 Jun 2026 15:28:42 +0100</pubDate>
+      <guid>http://localhost:1313/research/tpnh/non-hermitian-systems/complex_eigs/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Exceptional Points</title>
+      <link>http://localhost:1313/research/tpnh/non-hermitian-systems/ep/</link>
+      <pubDate>Tue, 23 Jun 2026 17:01:24 +0100</pubDate>
+      <guid>http://localhost:1313/research/tpnh/non-hermitian-systems/ep/</guid>
+      <description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;Exceptional points are the degeneracies of the non-Hermitian Hamiltonians[1].&lt;/p&gt;
+&lt;h2 id=&#34;defectiveness-of-the-matrix&#34;&gt;Defectiveness of the matrix&lt;/h2&gt;
+&lt;h2 id=&#34;sensetivity-at-an-ep&#34;&gt;Sensetivity at an EP&lt;/h2&gt;
+&lt;h3 id=&#34;example&#34;&gt;Example&lt;/h3&gt;
+&lt;p&gt;Assuming we have two loop systems that are mapped to the tight-binding model as depicted in Fig. 1. Fig. 1(a) shows a Hermitian system where each hopping is reciprocal, and Fig. 1(b) depicts the non-Hermitian counterpart. As we know, the non-reciprocity also creates non-Hermiticity.&lt;/p&gt;
+&lt;figure style=&#34;display: block; margin-left: auto; margin-right: auto; width: 800px; max-width: 100%;&#34;&gt;
+  &lt;img src=&#34;figure1.jpg&#34; alt=&#34;Alt text&#34; style=&#34;width: 100%; height: auto;&#34;&gt;
+  &lt;figcaption&gt;Fig. 1: (a) Hermitian loop four site system (b) non-Hermitian loop four site system.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;Let&amp;rsquo;s write their corresponding Hamiltonians and call them $H_{a}$ and $H_{b}$.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Test</title>
+      <link>http://localhost:1313/research/test/</link>
+      <pubDate>Tue, 23 Jun 2026 17:01:24 +0100</pubDate>
+      <guid>http://localhost:1313/research/test/</guid>
+      <description>&lt;div class=&#34;two-column&#34;&gt;
+
+&lt;div class=&#34;column&#34;&gt;
+
+&lt;div class=&#34;py-plot-cell&#34;&gt;
+  &lt;div class=&#34;py-plot-output&#34;&gt;&lt;em&gt;Loading Python runtime...&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(async function() {
+  const scriptTag = document.currentScript;
+  const cell = scriptTag.previousElementSibling;
+  const out = cell.querySelector(&#34;.py-plot-output&#34;);
+
+  try {
+    out.innerHTML = &#34;&lt;em&gt;Downloading Pyodide (first load only, ~5-8MB)...&lt;/em&gt;&#34;;
+
+    const s = document.createElement(&#39;script&#39;);
+    s.src = &#34;https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js&#34;;
+    document.head.appendChild(s);
+    await new Promise((resolve, reject) =&gt; {
+      s.onload = resolve;
+      s.onerror = () =&gt; reject(new Error(&#34;Failed to load pyodide.js from CDN&#34;));
+    });
+
+    out.innerHTML = &#34;&lt;em&gt;Starting Python runtime...&lt;/em&gt;&#34;;
+    const pyodide = await loadPyodide();
+
+    out.innerHTML = &#34;&lt;em&gt;Loading numpy/matplotlib...&lt;/em&gt;&#34;;
+    await pyodide.loadPackage([&#34;numpy&#34;, &#34;matplotlib&#34;]);
+
+    out.innerHTML = &#34;&lt;em&gt;Running...&lt;/em&gt;&#34;;
+    const code = `
+import numpy as np
+import matplotlib
+matplotlib.use(&#34;AGG&#34;)
+import matplotlib.pyplot as plt
+import io, base64
+
+x = np.linspace(0, 2*np.pi, 200)
+y = np.cos(x)
+
+fig, ax = plt.subplots(figsize=(5, 3))
+ax.plot(x, y)
+ax.set_title(&#34;sin(x)&#34;)
+fig.tight_layout()
+
+buf = io.BytesIO()
+fig.savefig(buf, format=&#34;png&#34;, dpi=120)
+plt.close(fig)
+base64.b64encode(buf.getvalue()).decode(&#34;ascii&#34;)
+    `;
+    const result = await pyodide.runPythonAsync(code);
+    out.innerHTML = `&lt;img src=&#34;data:image/png;base64,${result}&#34; style=&#34;max-width:90%;&#34;&gt;`;
+
+  } catch (err) {
+    out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    console.error(err);
+  }
+})();
+&lt;/script&gt;
+Left column content here. This **is bold** and this is a [link](https://example.com).
+
+This page is for testing python.
+
+
+
+This page is for testing python.
+
+
+This page is for testing python.
+
+This page is for testing python.
+
+This page is for testing python.
+
+This page is for testing python.
+
+
+
+&lt;/div&gt;
+&lt;div class=&#34;column&#34;&gt;
+
+
+Right column content here, with a list:
+
+- item one
+- item two
+&lt;!-- &lt;div class=&#34;py-plot-cell&#34;&gt;
+  &lt;label&gt;
+    Frequency: &lt;span class=&#34;freq-val&#34;&gt;1.0&lt;/span&gt;
+    &lt;input type=&#34;range&#34; class=&#34;freq-slider&#34; min=&#34;0.5&#34; max=&#34;10&#34; step=&#34;0.1&#34; value=&#34;1.0&#34;&gt;
+  &lt;/label&gt;
+  &lt;div class=&#34;py-plot-output&#34;&gt;&lt;em&gt;Loading Python runtime...&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(async function() {
+  const scriptTag = document.currentScript;
+  const cell = scriptTag.previousElementSibling;
+  const out = cell.querySelector(&#34;.py-plot-output&#34;);
+  const slider = cell.querySelector(&#34;.freq-slider&#34;);
+  const label = cell.querySelector(&#34;.freq-val&#34;);
+
+  let pyodide;
+
+  try {
+    out.innerHTML = &#34;&lt;em&gt;Downloading Pyodide...&lt;/em&gt;&#34;;
+    const s = document.createElement(&#39;script&#39;);
+    s.src = &#34;https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js&#34;;
+    document.head.appendChild(s);
+    await new Promise((resolve, reject) =&gt; {
+      s.onload = resolve;
+      s.onerror = () =&gt; reject(new Error(&#34;Failed to load pyodide.js&#34;));
+    });
+
+    out.innerHTML = &#34;&lt;em&gt;Starting Python runtime...&lt;/em&gt;&#34;;
+    pyodide = await loadPyodide();
+
+    out.innerHTML = &#34;&lt;em&gt;Loading numpy/matplotlib...&lt;/em&gt;&#34;;
+    await pyodide.loadPackage([&#34;numpy&#34;, &#34;matplotlib&#34;]);
+
+  } catch (err) {
+    out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    return;
+  }
+
+  async function plotSine(freq) {
+    out.innerHTML = &#34;&lt;em&gt;Running...&lt;/em&gt;&#34;;
+
+    const code = `
+import numpy as np
+import matplotlib
+matplotlib.use(&#34;AGG&#34;)
+import matplotlib.pyplot as plt
+import io, base64
+
+freq = ${freq}
+x = np.linspace(0, 2*np.pi, 200)
+y = np.sin(freq * x)
+
+fig, ax = plt.subplots(figsize=(5, 3))
+ax.plot(x, y)
+ax.set_title(f&#34;sin({freq:.1f} * x)&#34;)
+ax.set_ylim(-1.2, 1.2)
+fig.tight_layout()
+
+buf = io.BytesIO()
+fig.savefig(buf, format=&#34;png&#34;, dpi=120)
+plt.close(fig)
+base64.b64encode(buf.getvalue()).decode(&#34;ascii&#34;)
+    `;
+
+    try {
+      const result = await pyodide.runPythonAsync(code);
+      out.innerHTML = `&lt;img src=&#34;data:image/png;base64,${result}&#34; style=&#34;max-width:100%;&#34;&gt;`;
+    } catch (err) {
+      out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    }
+  }
+
+  plotSine(parseFloat(slider.value));
+
+  slider.addEventListener(&#34;input&#34;, () =&gt; {
+    label.textContent = parseFloat(slider.value).toFixed(1);
+    plotSine(parseFloat(slider.value));
+  });
+
+})();
+&lt;/script&gt; --&gt;
+
+
+Right column content here, with a list:
+
+- item one
+- item two
+&lt;!-- &lt;div class=&#34;py-plot-cell&#34;&gt;
+  &lt;label&gt;
+    Frequency: &lt;span class=&#34;freq-val&#34;&gt;1.0&lt;/span&gt;
+    &lt;input type=&#34;range&#34; class=&#34;freq-slider&#34; min=&#34;0.5&#34; max=&#34;10&#34; step=&#34;0.1&#34; value=&#34;1.0&#34;&gt;
+  &lt;/label&gt;
+  &lt;div class=&#34;py-plot-output&#34;&gt;&lt;em&gt;Loading Python runtime...&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(async function() {
+  const scriptTag = document.currentScript;
+  const cell = scriptTag.previousElementSibling;
+  const out = cell.querySelector(&#34;.py-plot-output&#34;);
+  const slider = cell.querySelector(&#34;.freq-slider&#34;);
+  const label = cell.querySelector(&#34;.freq-val&#34;);
+
+  let pyodide;
+
+  try {
+    out.innerHTML = &#34;&lt;em&gt;Downloading Pyodide...&lt;/em&gt;&#34;;
+    const s = document.createElement(&#39;script&#39;);
+    s.src = &#34;https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js&#34;;
+    document.head.appendChild(s);
+    await new Promise((resolve, reject) =&gt; {
+      s.onload = resolve;
+      s.onerror = () =&gt; reject(new Error(&#34;Failed to load pyodide.js&#34;));
+    });
+
+    out.innerHTML = &#34;&lt;em&gt;Starting Python runtime...&lt;/em&gt;&#34;;
+    pyodide = await loadPyodide();
+
+    out.innerHTML = &#34;&lt;em&gt;Loading numpy/matplotlib...&lt;/em&gt;&#34;;
+    await pyodide.loadPackage([&#34;numpy&#34;, &#34;matplotlib&#34;]);
+
+  } catch (err) {
+    out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    return;
+  }
+
+  async function plotSine(freq) {
+    out.innerHTML = &#34;&lt;em&gt;Running...&lt;/em&gt;&#34;;
+
+    const code = `
+import numpy as np
+import matplotlib
+matplotlib.use(&#34;AGG&#34;)
+import matplotlib.pyplot as plt
+import io, base64
+
+freq = ${freq}
+x = np.linspace(0, 2*np.pi, 200)
+y = np.sin(freq * x)
+
+fig, ax = plt.subplots(figsize=(5, 3))
+ax.plot(x, y)
+ax.set_title(f&#34;sin({freq:.1f} * x)&#34;)
+ax.set_ylim(-1.2, 1.2)
+fig.tight_layout()
+
+buf = io.BytesIO()
+fig.savefig(buf, format=&#34;png&#34;, dpi=120)
+plt.close(fig)
+base64.b64encode(buf.getvalue()).decode(&#34;ascii&#34;)
+    `;
+
+    try {
+      const result = await pyodide.runPythonAsync(code);
+      out.innerHTML = `&lt;img src=&#34;data:image/png;base64,${result}&#34; style=&#34;max-width:100%;&#34;&gt;`;
+    } catch (err) {
+      out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    }
+  }
+
+  plotSine(parseFloat(slider.value));
+
+  slider.addEventListener(&#34;input&#34;, () =&gt; {
+    label.textContent = parseFloat(slider.value).toFixed(1);
+    plotSine(parseFloat(slider.value));
+  });
+
+})();
+&lt;/script&gt; --&gt;
+
+Right column content here, with a list:
+
+- item one
+- item two
+&lt;!-- &lt;div class=&#34;py-plot-cell&#34;&gt;
+  &lt;label&gt;
+    Frequency: &lt;span class=&#34;freq-val&#34;&gt;1.0&lt;/span&gt;
+    &lt;input type=&#34;range&#34; class=&#34;freq-slider&#34; min=&#34;0.5&#34; max=&#34;10&#34; step=&#34;0.1&#34; value=&#34;1.0&#34;&gt;
+  &lt;/label&gt;
+  &lt;div class=&#34;py-plot-output&#34;&gt;&lt;em&gt;Loading Python runtime...&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(async function() {
+  const scriptTag = document.currentScript;
+  const cell = scriptTag.previousElementSibling;
+  const out = cell.querySelector(&#34;.py-plot-output&#34;);
+  const slider = cell.querySelector(&#34;.freq-slider&#34;);
+  const label = cell.querySelector(&#34;.freq-val&#34;);
+
+  let pyodide;
+
+  try {
+    out.innerHTML = &#34;&lt;em&gt;Downloading Pyodide...&lt;/em&gt;&#34;;
+    const s = document.createElement(&#39;script&#39;);
+    s.src = &#34;https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js&#34;;
+    document.head.appendChild(s);
+    await new Promise((resolve, reject) =&gt; {
+      s.onload = resolve;
+      s.onerror = () =&gt; reject(new Error(&#34;Failed to load pyodide.js&#34;));
+    });
+
+    out.innerHTML = &#34;&lt;em&gt;Starting Python runtime...&lt;/em&gt;&#34;;
+    pyodide = await loadPyodide();
+
+    out.innerHTML = &#34;&lt;em&gt;Loading numpy/matplotlib...&lt;/em&gt;&#34;;
+    await pyodide.loadPackage([&#34;numpy&#34;, &#34;matplotlib&#34;]);
+
+  } catch (err) {
+    out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    return;
+  }
+
+  async function plotSine(freq) {
+    out.innerHTML = &#34;&lt;em&gt;Running...&lt;/em&gt;&#34;;
+
+    const code = `
+import numpy as np
+import matplotlib
+matplotlib.use(&#34;AGG&#34;)
+import matplotlib.pyplot as plt
+import io, base64
+
+freq = ${freq}
+x = np.linspace(0, 2*np.pi, 200)
+y = np.sin(freq * x)
+
+fig, ax = plt.subplots(figsize=(5, 3))
+ax.plot(x, y)
+ax.set_title(f&#34;sin({freq:.1f} * x)&#34;)
+ax.set_ylim(-1.2, 1.2)
+fig.tight_layout()
+
+buf = io.BytesIO()
+fig.savefig(buf, format=&#34;png&#34;, dpi=120)
+plt.close(fig)
+base64.b64encode(buf.getvalue()).decode(&#34;ascii&#34;)
+    `;
+
+    try {
+      const result = await pyodide.runPythonAsync(code);
+      out.innerHTML = `&lt;img src=&#34;data:image/png;base64,${result}&#34; style=&#34;max-width:100%;&#34;&gt;`;
+    } catch (err) {
+      out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    }
+  }
+
+  plotSine(parseFloat(slider.value));
+
+  slider.addEventListener(&#34;input&#34;, () =&gt; {
+    label.textContent = parseFloat(slider.value).toFixed(1);
+    plotSine(parseFloat(slider.value));
+  });
+
+})();
+&lt;/script&gt; --&gt;
+
+Right column content here, with a list:
+
+- item one
+- item two
+&lt;!-- &lt;div class=&#34;py-plot-cell&#34;&gt;
+  &lt;label&gt;
+    Frequency: &lt;span class=&#34;freq-val&#34;&gt;1.0&lt;/span&gt;
+    &lt;input type=&#34;range&#34; class=&#34;freq-slider&#34; min=&#34;0.5&#34; max=&#34;10&#34; step=&#34;0.1&#34; value=&#34;1.0&#34;&gt;
+  &lt;/label&gt;
+  &lt;div class=&#34;py-plot-output&#34;&gt;&lt;em&gt;Loading Python runtime...&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(async function() {
+  const scriptTag = document.currentScript;
+  const cell = scriptTag.previousElementSibling;
+  const out = cell.querySelector(&#34;.py-plot-output&#34;);
+  const slider = cell.querySelector(&#34;.freq-slider&#34;);
+  const label = cell.querySelector(&#34;.freq-val&#34;);
+
+  let pyodide;
+
+  try {
+    out.innerHTML = &#34;&lt;em&gt;Downloading Pyodide...&lt;/em&gt;&#34;;
+    const s = document.createElement(&#39;script&#39;);
+    s.src = &#34;https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js&#34;;
+    document.head.appendChild(s);
+    await new Promise((resolve, reject) =&gt; {
+      s.onload = resolve;
+      s.onerror = () =&gt; reject(new Error(&#34;Failed to load pyodide.js&#34;));
+    });
+
+    out.innerHTML = &#34;&lt;em&gt;Starting Python runtime...&lt;/em&gt;&#34;;
+    pyodide = await loadPyodide();
+
+    out.innerHTML = &#34;&lt;em&gt;Loading numpy/matplotlib...&lt;/em&gt;&#34;;
+    await pyodide.loadPackage([&#34;numpy&#34;, &#34;matplotlib&#34;]);
+
+  } catch (err) {
+    out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    return;
+  }
+
+  async function plotSine(freq) {
+    out.innerHTML = &#34;&lt;em&gt;Running...&lt;/em&gt;&#34;;
+
+    const code = `
+import numpy as np
+import matplotlib
+matplotlib.use(&#34;AGG&#34;)
+import matplotlib.pyplot as plt
+import io, base64
+
+freq = ${freq}
+x = np.linspace(0, 2*np.pi, 200)
+y = np.sin(freq * x)
+
+fig, ax = plt.subplots(figsize=(5, 3))
+ax.plot(x, y)
+ax.set_title(f&#34;sin({freq:.1f} * x)&#34;)
+ax.set_ylim(-1.2, 1.2)
+fig.tight_layout()
+
+buf = io.BytesIO()
+fig.savefig(buf, format=&#34;png&#34;, dpi=120)
+plt.close(fig)
+base64.b64encode(buf.getvalue()).decode(&#34;ascii&#34;)
+    `;
+
+    try {
+      const result = await pyodide.runPythonAsync(code);
+      out.innerHTML = `&lt;img src=&#34;data:image/png;base64,${result}&#34; style=&#34;max-width:100%;&#34;&gt;`;
+    } catch (err) {
+      out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    }
+  }
+
+  plotSine(parseFloat(slider.value));
+
+  slider.addEventListener(&#34;input&#34;, () =&gt; {
+    label.textContent = parseFloat(slider.value).toFixed(1);
+    plotSine(parseFloat(slider.value));
+  });
+
+})();
+&lt;/script&gt; --&gt;
+
+Right column content here, with a list:
+
+- item one
+- item two
+&lt;!-- &lt;div class=&#34;py-plot-cell&#34;&gt;
+  &lt;label&gt;
+    Frequency: &lt;span class=&#34;freq-val&#34;&gt;1.0&lt;/span&gt;
+    &lt;input type=&#34;range&#34; class=&#34;freq-slider&#34; min=&#34;0.5&#34; max=&#34;10&#34; step=&#34;0.1&#34; value=&#34;1.0&#34;&gt;
+  &lt;/label&gt;
+  &lt;div class=&#34;py-plot-output&#34;&gt;&lt;em&gt;Loading Python runtime...&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(async function() {
+  const scriptTag = document.currentScript;
+  const cell = scriptTag.previousElementSibling;
+  const out = cell.querySelector(&#34;.py-plot-output&#34;);
+  const slider = cell.querySelector(&#34;.freq-slider&#34;);
+  const label = cell.querySelector(&#34;.freq-val&#34;);
+
+  let pyodide;
+
+  try {
+    out.innerHTML = &#34;&lt;em&gt;Downloading Pyodide...&lt;/em&gt;&#34;;
+    const s = document.createElement(&#39;script&#39;);
+    s.src = &#34;https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js&#34;;
+    document.head.appendChild(s);
+    await new Promise((resolve, reject) =&gt; {
+      s.onload = resolve;
+      s.onerror = () =&gt; reject(new Error(&#34;Failed to load pyodide.js&#34;));
+    });
+
+    out.innerHTML = &#34;&lt;em&gt;Starting Python runtime...&lt;/em&gt;&#34;;
+    pyodide = await loadPyodide();
+
+    out.innerHTML = &#34;&lt;em&gt;Loading numpy/matplotlib...&lt;/em&gt;&#34;;
+    await pyodide.loadPackage([&#34;numpy&#34;, &#34;matplotlib&#34;]);
+
+  } catch (err) {
+    out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    return;
+  }
+
+  async function plotSine(freq) {
+    out.innerHTML = &#34;&lt;em&gt;Running...&lt;/em&gt;&#34;;
+
+    const code = `
+import numpy as np
+import matplotlib
+matplotlib.use(&#34;AGG&#34;)
+import matplotlib.pyplot as plt
+import io, base64
+
+freq = ${freq}
+x = np.linspace(0, 2*np.pi, 200)
+y = np.sin(freq * x)
+
+fig, ax = plt.subplots(figsize=(5, 3))
+ax.plot(x, y)
+ax.set_title(f&#34;sin({freq:.1f} * x)&#34;)
+ax.set_ylim(-1.2, 1.2)
+fig.tight_layout()
+
+buf = io.BytesIO()
+fig.savefig(buf, format=&#34;png&#34;, dpi=120)
+plt.close(fig)
+base64.b64encode(buf.getvalue()).decode(&#34;ascii&#34;)
+    `;
+
+    try {
+      const result = await pyodide.runPythonAsync(code);
+      out.innerHTML = `&lt;img src=&#34;data:image/png;base64,${result}&#34; style=&#34;max-width:100%;&#34;&gt;`;
+    } catch (err) {
+      out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    }
+  }
+
+  plotSine(parseFloat(slider.value));
+
+  slider.addEventListener(&#34;input&#34;, () =&gt; {
+    label.textContent = parseFloat(slider.value).toFixed(1);
+    plotSine(parseFloat(slider.value));
+  });
+
+})();
+&lt;/script&gt; --&gt;
+
+Right column content here, with a list:
+
+- item one
+- item two
+&lt;!-- &lt;div class=&#34;py-plot-cell&#34;&gt;
+  &lt;label&gt;
+    Frequency: &lt;span class=&#34;freq-val&#34;&gt;1.0&lt;/span&gt;
+    &lt;input type=&#34;range&#34; class=&#34;freq-slider&#34; min=&#34;0.5&#34; max=&#34;10&#34; step=&#34;0.1&#34; value=&#34;1.0&#34;&gt;
+  &lt;/label&gt;
+  &lt;div class=&#34;py-plot-output&#34;&gt;&lt;em&gt;Loading Python runtime...&lt;/em&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(async function() {
+  const scriptTag = document.currentScript;
+  const cell = scriptTag.previousElementSibling;
+  const out = cell.querySelector(&#34;.py-plot-output&#34;);
+  const slider = cell.querySelector(&#34;.freq-slider&#34;);
+  const label = cell.querySelector(&#34;.freq-val&#34;);
+
+  let pyodide;
+
+  try {
+    out.innerHTML = &#34;&lt;em&gt;Downloading Pyodide...&lt;/em&gt;&#34;;
+    const s = document.createElement(&#39;script&#39;);
+    s.src = &#34;https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js&#34;;
+    document.head.appendChild(s);
+    await new Promise((resolve, reject) =&gt; {
+      s.onload = resolve;
+      s.onerror = () =&gt; reject(new Error(&#34;Failed to load pyodide.js&#34;));
+    });
+
+    out.innerHTML = &#34;&lt;em&gt;Starting Python runtime...&lt;/em&gt;&#34;;
+    pyodide = await loadPyodide();
+
+    out.innerHTML = &#34;&lt;em&gt;Loading numpy/matplotlib...&lt;/em&gt;&#34;;
+    await pyodide.loadPackage([&#34;numpy&#34;, &#34;matplotlib&#34;]);
+
+  } catch (err) {
+    out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    return;
+  }
+
+  async function plotSine(freq) {
+    out.innerHTML = &#34;&lt;em&gt;Running...&lt;/em&gt;&#34;;
+
+    const code = `
+import numpy as np
+import matplotlib
+matplotlib.use(&#34;AGG&#34;)
+import matplotlib.pyplot as plt
+import io, base64
+
+freq = ${freq}
+x = np.linspace(0, 2*np.pi, 200)
+y = np.sin(freq * x)
+
+fig, ax = plt.subplots(figsize=(5, 3))
+ax.plot(x, y)
+ax.set_title(f&#34;sin({freq:.1f} * x)&#34;)
+ax.set_ylim(-1.2, 1.2)
+fig.tight_layout()
+
+buf = io.BytesIO()
+fig.savefig(buf, format=&#34;png&#34;, dpi=120)
+plt.close(fig)
+base64.b64encode(buf.getvalue()).decode(&#34;ascii&#34;)
+    `;
+
+    try {
+      const result = await pyodide.runPythonAsync(code);
+      out.innerHTML = `&lt;img src=&#34;data:image/png;base64,${result}&#34; style=&#34;max-width:100%;&#34;&gt;`;
+    } catch (err) {
+      out.innerHTML = `&lt;pre style=&#34;color:red;&#34;&gt;ERROR: ${err.message || err}&lt;/pre&gt;`;
+    }
+  }
+
+  plotSine(parseFloat(slider.value));
+
+  slider.addEventListener(&#34;input&#34;, () =&gt; {
+    label.textContent = parseFloat(slider.value).toFixed(1);
+    plotSine(parseFloat(slider.value));
+  });
+
+})();
+&lt;/script&gt; --&gt;
+
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+
+&lt;p&gt;The eigenvalues satisfy $E = \pm\sqrt{t^2 - \gamma^2}$ near the exceptional point.&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>Blog</title>
       <link>http://localhost:1313/blog/</link>
       <pubDate>Sun, 14 Jun 2026 17:02:24 +0100</pubDate>
       <guid>http://localhost:1313/blog/</guid>
       <description></description>
+    </item>
+    <item>
+      <title>Quantum Random Number Generator</title>
+      <link>http://localhost:1313/research/qrng/</link>
+      <pubDate>Sun, 14 Jun 2026 17:02:24 +0100</pubDate>
+      <guid>http://localhost:1313/research/qrng/</guid>
+      <description>&lt;p&gt;This post summarizes my latest findings on non-Hermitian topological circuits.&lt;/p&gt;
+&lt;p&gt;You can download the full data here: &lt;a href=&#34;qrng_paper.pdf&#34;&gt;Download paper&lt;/a&gt;
+&lt;img alt=&#34; Alt text&#34; loading=&#34;lazy&#34; src=&#34;http://localhost:1313/research/qrng/Schematic2.jpg&#34;&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Topological Physics</title>
+      <link>http://localhost:1313/research/tpnh/topology-in-physics/</link>
+      <pubDate>Sun, 14 Jun 2026 17:02:24 +0100</pubDate>
+      <guid>http://localhost:1313/research/tpnh/topology-in-physics/</guid>
+      <description>&lt;p&gt;This post summarizes my latest findings on non-Hermitian topological circuits.&lt;/p&gt;</description>
     </item>
     <item>
       <title>About Me</title>
